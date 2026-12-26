@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Morral 3 en 1</title>
+<!--vista--><meta name="claude:search" content="Landing page para vender un kit 3 en 1 de morral, bolso y cartuchera con pago al recibir en Colombia. La persona escoge 1 o 2 kits y el color de cada uno, llena la etiqueta con nombre, celular, ciudad y dirección, y hace el pedido. Amarillo y negro, con una cremallera que se abre al deslizar y muestra las 3 piezas. También: página de ventas, formulario contraentrega, COD landing."><!--/vista-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Morral 3 en 1: morral, bolso y cartuchera a juego, en 4 colores. Contraentrega en toda Colombia: envío gratis, hoy no pagas nada y pagas en efectivo en tu casa cuando lo recibas.">
+<meta name="theme-color" content="#ffcd0f">
+<link rel="preload" as="image" href="./media/hero.jpg" fetchpriority="high">
+<!--estilos-->
+<script>/* Mucha gente usa la letra grande en el celular: los precios se acomodan para no cortarse */
+{const e=document.createElement('i');e.style.cssText='position:absolute;font:100px/1 serif;visibility:hidden';e.textContent='x';document.documentElement.appendChild(e);const z=e.offsetHeight/100;e.remove();if(z>1.03)document.documentElement.style.setProperty('--z',z)}</script>
+</head>
+<body>
+<div id="root"><!--app--></div>
+<script src="./config.js"></script>
+<script>
+/* Si cambias los precios en config.js, aquí se ponen antes de que nadie los vea */
+{
+  const $ = n => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'), p = window.CONFIG.packs;
+  p.forEach((x, i) => {
+    const a = document.querySelector('[data-precio="' + i + '"]'), b = document.querySelector('[data-ahorro="' + i + '"]');
+    if (a) a.textContent = $(x.precio);
+    if (b) b.textContent = $(p[0].precio * x.cantidad - x.precio);
+  });
+}
+</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

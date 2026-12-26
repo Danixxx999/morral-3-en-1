@@ -1,0 +1,14 @@
+# Lo que se baja solo con "npm install". Nunca va al repositorio: pesa 80 MB.
+node_modules/
+
+# Lo que sale de "npm run build". Se vuelve a generar cuando haga falta.
+codigo-fuente/morral/dist/
+codigo-fuente/morral/.ssr/
+
+# El zip para subir al hosting: se arma de nuevo desde la carpeta subir/
+*.zip
+
+# Basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store

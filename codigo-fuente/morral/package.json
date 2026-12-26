@@ -1,0 +1,1 @@
+{"name":"morral","private":true,"type":"module","scripts":{"build":"vite build && vite build --ssr src/server.tsx --outDir .ssr && node prerender.mjs"},"dependencies":{"canvas-confetti":"^1.9.4","preact":"^11.3.0","preact-render-to-string":"^6.8.4"},"devDependencies":{"@types/canvas-confetti":"^1.9.0","typescript":"^7.1.2","vite":"^8.4.6"}}
