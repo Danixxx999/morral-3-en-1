@@ -22,11 +22,35 @@ Con doble clic en el archivo no carga completa: tiene que ser con Live Server.
 
 ## 3. Subirla
 
-Sube a tu hosting lo que hay dentro de `subir`. Queda así:
+Tienes dos caminos. El VPS ya está funcionando; el hosting normal es por si lo prefieres.
+
+### A. Al VPS (es lo que está en línea ahora)
+
+En Git Bash, parado en la carpeta `mis-landings`:
+
+```bash
+./subir-al-vps.sh morral
+```
+
+Eso sube la página y la deja en línea de una. Está en:
+
+- **https://morral.179.236.227.115.sslip.io**
+
+Para subir otro producto: crea su carpeta dentro de `subir/` y corre
+`./subir-al-vps.sh <nombre>`. Cada producto queda en su propia dirección
+`https://<nombre>.179.236.227.115.sslip.io`, sin estorbarse entre ellos.
+
+Cuando compres el dominio, se le apunta al VPS (179.236.227.115) y se cambia
+el `Host` del contenedor. Lo de ahora sigue sirviendo mientras tanto.
+
+### B. A un hosting normal (cPanel, plan compartido)
+
+Sube lo que hay dentro de `subir`. Queda así:
 
 - `tudominio.com/morral/`
 
 La carpeta trae un archivo `.htaccess` que puede salir oculto. Súbelo también.
+En el VPS ese archivo no se usa: ahí manda nginx.
 
 ## 4. Lo único que cambias: `config.js`
 
@@ -49,6 +73,28 @@ Todo el contraentrega está recalcado para que nadie dude de cómo paga:
 - La barra de abajo lleva siempre el "Pagas en tu casa".
 - Dos preguntas al final: cuándo y cómo paga, y qué pasa si al verlo no lo quiere.
 - Cuando el pedido queda hecho, la página le dice cuánta plata tener en efectivo.
+
+## Cómo está montado el VPS
+
+En `179.236.227.115`, un VPS de Hostinger con Ubuntu. Todo vive en `/opt/landings`:
+
+```
+/opt/landings/
+  nginx-landing.conf     la misma config para todas las landings
+  desplegar.sh           crea el contenedor de una landing
+  morral/sitio/          los archivos de esta página
+```
+
+Cada landing es un contenedor aparte (`landing-morral`) y tiene su propia dirección.
+El certificado HTTPS lo saca solo. Si tocas los archivos de `sitio/`, el cambio se ve
+de una: no hay que reiniciar nada.
+
+Ahí ya estaba el `masajeador-n7`, que sigue en `srv2310277.hstgr.cloud` y en la IP
+pelada. No se tocó.
+
+La llave para entrar es `~/.ssh/hostinger_n7`. Se llama `deploy-masajeador-n7` en el
+panel de Hostinger, pero es la llave **del servidor**, no de un producto: sirve para
+todas las landings.
 
 ## Seguridad
 
