@@ -14,6 +14,7 @@ Los pedidos llegan solos a Supabase. El cliente no tiene que escribir por WhatsA
 | `base-de-datos.sql` | Se pega una sola vez en Supabase y deja los pedidos funcionando |
 | `codigo-fuente/morral` | El código, solo para cambiar el diseño. No se sube |
 | `LEEME.md` | Las instrucciones completas, paso a paso |
+| `RECETA.md` | Todo lo que tiene esta página y cómo pedirlo igual en otra |
 
 ## Lo único que se cambia: `subir/morral/config.js`
 
