@@ -4,9 +4,14 @@
 #
 #  Uso (en Git Bash, parado en la carpeta mis-landings):
 #      ./subir-al-vps.sh morral
+#      ./subir-al-vps.sh ashwagandha ashwagandha.micompra.store
 #
 #  "morral" es el nombre de la carpeta dentro de subir/
 #  y tambien el nombre que va a tener en el VPS.
+#
+#  El segundo dato es opcional: la direccion que va en los anuncios.
+#  Como micompra.store tiene un registro  A  con nombre  *  ,
+#  cualquier subdominio funciona de una, sin tocar el DNS.
 # ============================================================
 set -euo pipefail
 
@@ -19,6 +24,7 @@ if [ -z "$N" ]; then
   exit 1
 fi
 
+DOM="${2:-}"
 VPS=179.236.227.115
 LLAVE="$HOME/.ssh/hostinger_n7"
 SSH="ssh -i $LLAVE -o BatchMode=yes root@$VPS"
@@ -39,10 +45,11 @@ tar -czf - -C "subir/$N" --exclude=.htaccess . | $SSH "tar -xzf - -C /opt/landin
 
 # Si todavia no existe el contenedor, lo crea. Si ya existe, no hace falta:
 # los archivos se sirven directo de la carpeta y el cambio es inmediato.
-if ! $SSH "docker inspect landing-$N" >/dev/null 2>&1; then
-  echo "Es la primera vez: creando el contenedor..."
-  $SSH "/opt/landings/desplegar.sh $N"
+if ! $SSH "docker inspect landing-$N" >/dev/null 2>&1 || [ -n "$DOM" ]; then
+  echo "Dejandola en linea..."
+  $SSH "/opt/landings/desplegar.sh $N $DOM"
 else
   echo "Actualizada."
-  echo "Quedo en:  https://$N.$VPS.sslip.io"
+  $SSH "docker inspect -f '{{range \$k,\$v := .Config.Labels}}{{if eq \$k \"traefik.http.routers.$N-https.rule\"}}Quedo en: {{\$v}}{{end}}{{end}}' landing-$N" \
+    || echo "Quedo en:  https://$N.$VPS.sslip.io"
 fi

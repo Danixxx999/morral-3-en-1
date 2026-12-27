@@ -100,7 +100,18 @@ Hay **dos formas listas**, por si acaso:
 
 **A) El VPS de Hostinger** ← la que está usándose
 Un comando: `./subir-al-vps.sh morral` y el cambio está en línea.
-En línea: https://morral.179.236.227.115.sslip.io (con HTTPS y certificado bueno)
+En línea: **https://morral.micompra.store** (con HTTPS y certificado bueno)
+
+`micompra.store` es el paraguas: **cada producto va en su subdominio.**
+El DNS tiene un registro `A` con nombre `*` apuntando al VPS, así que
+cualquier subdominio nuevo funciona de una, sin volver a tocar el DNS:
+
+```bash
+./subir-al-vps.sh ashwagandha ashwagandha.micompra.store
+```
+
+`micompra.store` y `www` redirigen al producto principal.
+Ojo: al compartir dominio, si Meta marca un producto se afectan todos.
 
 **B) Un ZIP para hosting normal**
 `morral-para-hostinger.zip` — 29 archivos. Se sube al File Manager, se descomprime y funciona. Incluye `.htaccess`.
