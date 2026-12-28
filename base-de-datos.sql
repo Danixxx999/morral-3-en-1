@@ -1,4 +1,6 @@
--- PEDIDOS DE TU LANDING. Se pega completo en Supabase > SQL Editor > Run. Se puede correr otra vez sin dañar nada.
+-- PEDIDOS DEL MORRAL Y DEL MASAJEADOR N7. Las dos landings usan la función crear_pedido, por eso este archivo
+-- es IGUAL en los dos repositorios: si cambias uno, cambia el otro. La ashwagandha tiene su propia función.
+-- Se pega completo en Supabase > SQL Editor > Run. Se puede correr otra vez sin dañar nada.
 -- Seguridad: desde la página solo se puede CREAR un pedido, por la función crear_pedido.
 -- Nadie con la llave pública puede ver, cambiar ni borrar pedidos. Tú los ves en Table Editor > pedidos.
 
@@ -48,9 +50,10 @@ create table if not exists public.precios (
   primary key (producto, cantidad)
 );
 insert into public.precios (producto, cantidad, precio) values
-  ('Morral 3 en 1', 1, 109900), ('Morral 3 en 1', 2, 179900)
+  ('Morral 3 en 1', 1, 109900), ('Morral 3 en 1', 2, 179900),
+  ('Masajeador N7', 1, 99900), ('Masajeador N7', 2, 179900), ('Masajeador N7', 3, 249900)
 on conflict do nothing;
-delete from public.precios where producto in ('Kit 3 en 1', 'Masajeador N7'); -- productos que ya no se venden
+delete from public.precios where producto = 'Kit 3 en 1'; -- nombre viejo del morral
 
 -- Candado: ninguna tabla queda abierta a la página
 alter table public.pedidos enable row level security;
@@ -71,7 +74,7 @@ declare
   v_precio int;
   v_nota text := '';
 begin
-  if v_id !~ '^MORRAL-[A-Z0-9]{8,24}$' or v_celular !~ '^3[0-9]{9}$'
+  if v_id !~ '^(MORRAL|N7)-[A-Z0-9]{8,24}$' or v_celular !~ '^3[0-9]{9}$'
      or length(v_nombre) not between 3 and 120 or length(v_ciudad) not between 2 and 80
      or length(v_direccion) not between 4 and 240
      or coalesce(p->>'cantidad', '') !~ '^[0-9]{1,2}$' or coalesce(p->>'total', '') !~ '^[0-9]{1,8}$' then
